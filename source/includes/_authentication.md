@@ -520,12 +520,8 @@ curl -X get https://planet-express.api.accelo.com/api/v0/tokeninfo \
   -H 'authorization: Bearer {access_token}'
 ```
 
-To obtain the information of any access token the `/tokeninfo` endpoint is used. Note this endpoint is *not* located in
-`.../oauth2/v0` but rather `/api/v0`. It takes only a single parameter:
-
-| Parameter | Type | Description |
-|:-|:-|:-|
-| _bearer_token | string | The token for which you would like information of. Default is the token used to authenticate the request. |
+To obtain the information of the access token used to authenticate the request, the `/tokeninfo` endpoint is used. Note
+this endpoint is *not* located in `.../oauth2/v0` but rather `/api/v0`.
 
 The response will contain the following:
 
@@ -542,13 +538,7 @@ The response will contain the following:
 
 ## Using the Token to Access Resources
 
-> Sample accessing a company resource using access token query:   
-
-```example
-GET http://planet-express.api.accelo.com/api/v0/companies/1?_bearer_token=Ck9ma73_db
-```
-
-> Same request using preferred header method:
+> Sample accessing a company resource using an access token:
 
 ```http
 GET /api/v0/companies/1 HTTP/1.1
@@ -563,9 +553,8 @@ curl -X get https://planet-express.api.accelo.com/api/v0/companies/1 \
   -H 'authorization: Bearer {access_token}'
 ```
 
-Once you have access to your token you may use it to access endpoints. This can be done by either including it as a
-query parameter as `_bearer_token`, or as a HTTP `Authorization: Bearer` header. For security reasons the latter is
-preferred. Note that including both of these will return an error.
+Once you have access to your token you may use it to access endpoints. Include it in each request as an HTTP
+`Authorization: Bearer` header.
 
 
 ## Lockout
