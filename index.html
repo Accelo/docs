@@ -3518,22 +3518,8 @@ not use refresh_tokens, if a new token is wanted you will need to generate a new
 </code></pre><pre class="highlight shell tab-shell"><code>curl -X get https://planet-express.api.accelo.com/api/v0/tokeninfo <span class="se">\</span>
   -H <span class="s1">'authorization: Bearer {access_token}'</span>
 </code></pre>
-<p>To obtain the information of any access token the <code>/tokeninfo</code> endpoint is used. Note this endpoint is <em>not</em> located in
-<code>.../oauth2/v0</code> but rather <code>/api/v0</code>. It takes only a single parameter:</p>
-
-<table><thead>
-<tr>
-<th style="text-align: left">Parameter</th>
-<th style="text-align: left">Type</th>
-<th style="text-align: left">Description</th>
-</tr>
-</thead><tbody>
-<tr>
-<td style="text-align: left">_bearer_token</td>
-<td style="text-align: left">string</td>
-<td style="text-align: left">The token for which you would like information of. Default is the token used to authenticate the request.</td>
-</tr>
-</tbody></table>
+<p>To obtain the information of the access token used to authenticate the request, the <code>/tokeninfo</code> endpoint is used. Note
+this endpoint is <em>not</em> located in <code>.../oauth2/v0</code> but rather <code>/api/v0</code>.</p>
 
 <p>The response will contain the following:</p>
 
@@ -3582,12 +3568,7 @@ not use refresh_tokens, if a new token is wanted you will need to generate a new
 </tbody></table>
 <h2 id='using-the-token-to-access-resources'>Using the Token to Access Resources</h2>
 <blockquote>
-<p>Sample accessing a company resource using access token query:   </p>
-</blockquote>
-<pre class="highlight plaintext"><code>GET http://planet-express.api.accelo.com/api/v0/companies/1?_bearer_token=Ck9ma73_db
-</code></pre>
-<blockquote>
-<p>Same request using preferred header method:</p>
+<p>Sample accessing a company resource using an access token:</p>
 </blockquote>
 <pre class="highlight http tab-http"><code><span class="nf">GET</span> <span class="nn">/api/v0/companies/1</span> <span class="k">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">Host</span><span class="p">:</span> <span class="s">planet-express.api.accelo.com</span>
@@ -3597,9 +3578,8 @@ not use refresh_tokens, if a new token is wanted you will need to generate a new
   -H <span class="s1">'Content-Type: application/x-www-form-urlencoded'</span> <span class="se">\</span>
   -H <span class="s1">'authorization: Bearer {access_token}'</span>
 </code></pre>
-<p>Once you have access to your token you may use it to access endpoints. This can be done by either including it as a
-query parameter as <code>_bearer_token</code>, or as a HTTP <code>Authorization: Bearer</code> header. For security reasons the latter is
-preferred. Note that including both of these will return an error.</p>
+<p>Once you have access to your token you may use it to access endpoints. Include it in each request as an HTTP
+<code>Authorization: Bearer</code> header.</p>
 <h2 id='lockout'>Lockout</h2>
 <blockquote>
 <p>Example lockout response.</p>
