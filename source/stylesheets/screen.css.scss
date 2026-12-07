@@ -74,7 +74,9 @@ html, body {
   // This is the logo at the top of the ToC
   .logo {
     display: block;
+    width: $logo-width;
     max-width: 100%;
+    height: auto;
     margin-bottom: $logo-margin;
   }
 
