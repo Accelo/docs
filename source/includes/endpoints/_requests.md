@@ -2,7 +2,7 @@
 > Resource URI:
 `/api/v0/requests`
 
-These allow you to track request from clients sent to your shared company addresses, such as "@support" or "@sales" addresses. See the [support documentation](https://help.accelo.com/learn-the-basics/tickets-and-requests/request-basics/) for more information on requests.
+Requests allow you to track requests from clients sent to your shared company addresses, such as "support@" or "sales@yourcompany.com". See the [support documentation](https://help.accelo.com/guides/user/inbox-and-requests/request-inbox/) for more information on requests.
 
 ### The Request Object
 > Sample request object:
